@@ -3,7 +3,7 @@ Web Services Workshop. DAW2 Jesuïtes El Clot
 
 ## Requisits
 
-Els exemples s'actualitzen per treballar amb Node.js 26 i Express 5.
+Node.js 26 i Express 5.
 
 L'exemple SOAP ([`M01_SOAP_SpringBoot`](M01_SOAP_SpringBoot)) és un projecte Java amb Spring Boot 4 i necessita el JDK 21 o superior.
 
