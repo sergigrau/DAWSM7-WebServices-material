@@ -5,6 +5,8 @@ Web Services Workshop. DAW2 Jesuïtes El Clot
 
 Els exemples s'actualitzen per treballar amb Node.js 26 i Express 5.
 
+L'exemple SOAP ([`M01_SOAP_SpringBoot`](M01_SOAP_SpringBoot)) és un projecte Java amb Spring Boot 4 i necessita el JDK 21 o superior.
+
 ## Wiki del projecte
 
 Consulta la [wiki de Web Services](https://github.com/sergigrau/DAWSM7-WebServices-material/wiki) per trobar la documentació dels mòduls i els exemples:

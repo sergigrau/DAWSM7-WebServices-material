@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:hm="http://example.com/holamundo">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <hm:HolaRequest>
+            <hm:nombre>Mundo</hm:nombre>
+        </hm:HolaRequest>
+    </soapenv:Body>
+</soapenv:Envelope>

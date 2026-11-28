@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://example.com/holamundo"
+           targetNamespace="http://example.com/holamundo"
+           elementFormDefault="qualified">
+
+    <!-- Petició: el nom de la persona a qui se saluda -->
+    <xs:element name="HolaRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nombre" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Resposta: la salutació -->
+    <xs:element name="HolaResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="saludo" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Petició: dos nombres enters que cal sumar -->
+    <xs:element name="SumarRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="a" type="xs:int"/>
+                <xs:element name="b" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Resposta: el resultat de la suma -->
+    <xs:element name="SumarResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="resultado" type="xs:int"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

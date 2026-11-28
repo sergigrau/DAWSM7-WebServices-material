@@ -1,0 +1,23 @@
+### Peticions per al client HTTP d'IntelliJ.
+### Inicia HolaMundoSoapApplication i prem ▶ al costat de cada petició.
+
+### 1. Baixar el WSDL
+GET http://localhost:8080/ws/holamundo.wsdl
+
+### 2. Hola, món
+POST http://localhost:8080/ws
+Content-Type: text/xml; charset=UTF-8
+
+< ./hola.xml
+
+### 3. Sumar 2 + 3
+POST http://localhost:8080/ws
+Content-Type: text/xml; charset=UTF-8
+
+< ./sumar.xml
+
+### 4. Nom buit -> SOAP Fault (HTTP 500)
+POST http://localhost:8080/ws
+Content-Type: text/xml; charset=UTF-8
+
+< ./hola-error.xml

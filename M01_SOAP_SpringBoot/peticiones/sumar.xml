@@ -1,0 +1,10 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:hm="http://example.com/holamundo">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <hm:SumarRequest>
+            <hm:a>2</hm:a>
+            <hm:b>3</hm:b>
+        </hm:SumarRequest>
+    </soapenv:Body>
+</soapenv:Envelope>
