@@ -24,6 +24,7 @@ Consulta la [wiki de Web Services](https://github.com/sergigrau/DAWSM7-WebServic
 - [Tipus avançats de GraphQL](https://github.com/sergigrau/DAWSM7-WebServices-material/wiki/M08-GraphQL-Tipus-Avancats)
 - [GraphQL complet](https://github.com/sergigrau/DAWSM7-WebServices-material/wiki/M09-GraphQL-Complet)
 - [GraphQL modular](https://github.com/sergigrau/DAWSM7-WebServices-material/wiki/M09-GraphQL-Modular)
+- [Subscripcions GraphQL](./m10_subscripcions/README.md)
 
 
  

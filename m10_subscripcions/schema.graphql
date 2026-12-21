@@ -1,0 +1,16 @@
+type Alumne {
+  codi: ID!
+  nom: String!
+}
+
+type Query {
+  obtenirAlumnes: [Alumne!]!
+}
+
+type Mutation {
+  afegirAlumne(nom: String!): Alumne!
+}
+
+type Subscription {
+  alumneAfegit: Alumne!
+}
