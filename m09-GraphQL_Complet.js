@@ -1,3 +1,9 @@
+/**
+ * Back-end amb graphql, es pot provar amb POSTMAN o curl
+ * @author sergi.grau@fje.edu
+ * @version 3.0 21.11.26
+ */
+
 const express  = require('express');
 // Express: framework per crear servidor HTTP i gestionar rutes
 const { createHandler } = require('graphql-http/lib/use/express');

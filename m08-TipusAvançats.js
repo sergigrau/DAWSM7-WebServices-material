@@ -1,3 +1,8 @@
+/**
+ * Back-end amb graphql, es pot provar amb POSTMAN o curl
+ * @author sergi.grau@fje.edu
+ * @version 3.0 21.11.26
+ */
 
 /**
  * Back-end amb graphql, que fa us de tipus avançats

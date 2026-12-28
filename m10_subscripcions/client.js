@@ -1,3 +1,9 @@
+/**
+ * Client per a la subscripció a esdeveniments de GraphQL
+ * @author sergi.grau@fje.edu
+ * @version 3.0 21.11.26
+ */
+
 const { createClient } = require('graphql-ws');
 const WebSocket = require('ws');
 
