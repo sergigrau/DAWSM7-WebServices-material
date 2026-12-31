@@ -26,5 +26,14 @@ Consulta la [wiki de Web Services](https://github.com/sergigrau/DAWSM7-WebServic
 - [GraphQL modular](https://github.com/sergigrau/DAWSM7-WebServices-material/wiki/M09-GraphQL-Modular)
 - [Subscripcions GraphQL](./MGraphQL10_subscripcions/README.md)
 
+## Exercicis gRPC
 
- 
+Quatre exercicis progressius sobre gRPC, utilitzant el mateix domini
+d'alumnes que els exemples de REST i GraphQL. Cadascun és un projecte
+independent amb el seu propi `package.json` (`cd <carpeta> && npm install`):
+
+- [gRPC bàsic (RPC unary)](./MGRPC01_basic/README.md) - primer contacte amb gRPC i Protocol Buffers
+- [gRPC complet (CRUD)](./MGRPC02_complet/README.md) - totes les operacions d'escriptura amb RPC unary
+- [gRPC streaming](./MGRPC03_streaming/README.md) - els 4 tipus de RPC: unary, server streaming, client streaming i bidirectional
+- [gRPC amb autenticació JWT](./MGRPC04_auth/README.md) - login i protecció de mètodes mitjançant metadata
+

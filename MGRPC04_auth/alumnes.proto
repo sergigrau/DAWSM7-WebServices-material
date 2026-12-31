@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package alumnes;
+
+// Servei d'autenticació: emet un token després d'un login correcte
+service AuthService {
+  rpc Login (Credencials) returns (TokenResponse);
+}
+
+// Servei d'alumnes protegit: cal un token vàlid per cridar-lo
+service AlumnesSegurService {
+  rpc ObtenirAlumnes (Buit) returns (ListaAlumnes);
+}
+
+message Buit {}
+
+message Credencials {
+  string nom = 1;
+  string password = 2;
+}
+
+message TokenResponse {
+  string access_token = 1;
+}
+
+message Alumne {
+  int32 codi = 1;
+  string nom = 2;
+}
+
+message ListaAlumnes {
+  repeated Alumne alumnes = 1;
+}

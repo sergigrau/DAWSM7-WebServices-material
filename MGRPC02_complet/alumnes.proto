@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package alumnes;
+
+// Servei gRPC amb totes les operacions CRUD (Create, Read, Update, Delete), totes "unary"
+service AlumnesService {
+  rpc ObtenirAlumnes (Buit) returns (ListaAlumnes);
+  rpc ObtenirAlumne (CodiAlumne) returns (Alumne);
+
+  rpc AfegirAlumne (NouAlumne) returns (Alumne);
+  rpc ModificarAlumne (ModificarAlumneRequest) returns (Alumne);
+  rpc EsborrarAlumne (CodiAlumne) returns (Confirmacio);
+}
+
+message Buit {}
+
+message CodiAlumne {
+  int32 codi = 1;
+}
+
+message Alumne {
+  int32 codi = 1;
+  string nom = 2;
+}
+
+message ListaAlumnes {
+  repeated Alumne alumnes = 1;
+}
+
+// Dades necessàries per crear un alumne nou (el codi l'assigna el servidor)
+message NouAlumne {
+  string nom = 1;
+}
+
+message ModificarAlumneRequest {
+  int32 codi = 1;
+  string nom = 2;
+}
+
+message Confirmacio {
+  bool exit = 1;
+  string missatge = 2;
+}

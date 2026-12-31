@@ -1,0 +1,16 @@
+{
+  "name": "mgrpc03-streaming",
+  "version": "1.0.0",
+  "description": "Exemple dels 4 tipus de RPC de gRPC: unary, server streaming, client streaming i bidirectional streaming",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "client": "node client.js"
+  },
+  "author": "sergi.grau@fje.edu",
+  "license": "MIT",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1"
+  }
+}

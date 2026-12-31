@@ -1,0 +1,44 @@
+// "proto3" és la versió del llenguatge Protocol Buffers que fem servir.
+// Aquest fitxer és el "contracte" (IDL - Interface Definition Language) entre
+// client i servidor: defineix QUINES operacions existeixen (`service`) i QUINA
+// forma tenen les dades que viatgen (`message`). És independent del llenguatge:
+// el mateix .proto es pot fer servir des de Node.js, Java, Python, Go...
+syntax = "proto3";
+
+// El `package` evita col·lisions de noms quan es combinen diversos .proto
+// (equivalent a un namespace). A Node.js correspon a `grpc.loadPackageDefinition(...).alumnes`.
+package alumnes;
+
+// Servei gRPC amb operacions de només consulta (RPC "unary": una petició -> una resposta).
+// Cada `rpc` es llegeix com: `rpc NomMètode (MissatgeEntrada) returns (MissatgeSortida)`.
+service AlumnesService {
+  // Retorna la llista completa d'alumnes
+  rpc ObtenirAlumnes (Buit) returns (ListaAlumnes);
+
+  // Retorna un alumne concret a partir del seu codi
+  rpc ObtenirAlumne (CodiAlumne) returns (Alumne);
+}
+
+// Missatge buit, s'utilitza quan una petició no necessita cap dada.
+// gRPC sempre necessita un missatge d'entrada, encara que no porti camps
+// (a diferència d'un `GET` de REST, que no porta "body").
+message Buit {}
+
+message CodiAlumne {
+  // El número després del `=` NO és un valor per defecte: és l'identificador
+  // de camp (field number) que s'utilitza per codificar el missatge en binari.
+  // Ha de ser únic dins del missatge i, un cop publicat el servei, no s'hauria
+  // de canviar ni reutilitzar (trencaria la compatibilitat amb clients antics).
+  int32 codi = 1;
+}
+
+message Alumne {
+  int32 codi = 1;
+  string nom = 2;
+}
+
+// `repeated` indica una llista (array) de 0 o més elements del tipus indicat,
+// equivalent a `[Alumne]` en un esquema GraphQL.
+message ListaAlumnes {
+  repeated Alumne alumnes = 1;
+}

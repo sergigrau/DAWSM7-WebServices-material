@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package alumnes;
+
+// Servei que mostra els 4 tipus de RPC que permet gRPC
+service AlumnesStreamService {
+  // 1. UNARY: una petició -> una resposta (com a MGRPC01 i MGRPC02)
+  rpc ObtenirAlumne (CodiAlumne) returns (Alumne);
+
+  // 2. SERVER STREAMING: una petició -> múltiples respostes (un flux)
+  //    El client demana una vegada i el servidor va enviant dades a poc a poc.
+  rpc ObtenirAlumnesStream (Buit) returns (stream Alumne);
+
+  // 3. CLIENT STREAMING: múltiples peticions -> una resposta
+  //    El client va enviant dades a poc a poc i el servidor respon un cop acaba.
+  rpc AfegirAlumnesStream (stream NouAlumne) returns (ResumAfegits);
+
+  // 4. BIDIRECTIONAL STREAMING: múltiples peticions i múltiples respostes a la vegada
+  //    Client i servidor s'envien missatges simultàniament pel mateix canal obert.
+  rpc ChatAlumnes (stream MissatgeChat) returns (stream MissatgeChat);
+}
+
+message Buit {}
+
+message CodiAlumne {
+  int32 codi = 1;
+}
+
+message Alumne {
+  int32 codi = 1;
+  string nom = 2;
+}
+
+message NouAlumne {
+  string nom = 1;
+}
+
+message ResumAfegits {
+  int32 total = 1;
+  repeated Alumne afegits = 2;
+}
+
+message MissatgeChat {
+  string autor = 1;
+  string text = 2;
+}
