@@ -5,7 +5,7 @@ Exemple d'aplicació GraphQL amb estructura modular seguint el patró de `produc
 ## 📁 Estructura del projecte
 
 ```
-m09_modular/
+MGraphQL09_modular/
 ├── app.js           # Servidor Express i configuració de GraphQL
 ├── schema.graphql   # Definició de l'esquema GraphQL (tipus, queries, mutations)
 ├── resolvers.js     # Funcions que gestionen les operacions GraphQL
@@ -20,7 +20,7 @@ Aquest exemple està actualitzat per a Node.js 26 i Express 5.
 
 ### 1. Instal·lar dependències
 ```bash
-cd m09_modular
+cd MGraphQL09_modular
 npm install
 ```
 

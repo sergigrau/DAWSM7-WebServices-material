@@ -6,7 +6,7 @@ mutacions es fan per HTTP; la subscripció es manté oberta amb WebSocket.
 ## Instal·lació i execució
 
 ```bash
-cd m10_subscripcions
+cd MGraphQL10_subscripcions
 npm install
 npm start
 ```

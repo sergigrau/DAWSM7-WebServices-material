@@ -2,7 +2,7 @@
   "name": "dawm07uf4-webservices-material",
   "version": "1.0.0",
   "description": "workshop M07UF4",
-  "main": "M01_REST_basic.js",
+  "main": "MREST01_basic.js",
   "dependencies": {
     "express": "^5.3.0",
     "graphql-http": "^1.22.4",
