@@ -5,7 +5,7 @@ mitjançant crides a procediment remot (Remote Procedure Call) en lloc de
 peticions HTTP amb verbs (GET, POST...) com a REST, o d'un únic endpoint amb
 consultes com a GraphQL.
 
-## 🤔 Què és gRPC i en què es diferencia de REST/GraphQL?
+## Què és gRPC i en què es diferencia de REST/GraphQL?
 
 gRPC és un framework de comunicació creat per Google (2015) que es fa servir
 molt en comunicació **entre serveis** (microserveis), on el rendiment i la
@@ -71,7 +71,7 @@ paquet `@grpc/proto-loader`, que llegeix el fitxer `.proto` en temps
 d'execució (en producció sovint es genera codi amb `protoc` en temps de
 compilació, però per aprendre el concepte això no és necessari).
 
-## 📁 Estructura del projecte
+## Estructura del projecte
 
 ```
 MGRPC01_basic/
@@ -82,7 +82,7 @@ MGRPC01_basic/
 └── README.md       # Aquest fitxer
 ```
 
-## 📜 El fitxer `alumnes.proto`
+## El fitxer `alumnes.proto`
 
 ```proto
 service AlumnesService {
@@ -109,7 +109,7 @@ Coses a destacar:
   algun missatge, encara que no porti dades (al contrari que un `GET` de
   REST, que no porta "body").
 
-## 🚀 Instal·lació i ús
+## Instal·lació i ús
 
 ```bash
 cd MGRPC01_basic
@@ -131,7 +131,7 @@ npm run client
 El client mostrarà per consola la llista completa d'alumnes, l'alumne amb codi
 `2`, i un error `NOT_FOUND` controlat en demanar un codi que no existeix.
 
-## 🔑 Idees clau d'aquest exercici
+## Idees clau d'aquest exercici
 
 - El fitxer `.proto` és el **contracte** entre client i servidor: si un mètode
   no hi és definit, no es pot cridar (i si el servidor no l'implementa, gRPC
@@ -145,7 +145,7 @@ El client mostrarà per consola la llista completa d'alumnes, l'alumne amb codi
 - Els errors no es representen amb codis HTTP (404, 500...) sinó amb
   `grpc.status` (per exemple `NOT_FOUND`, valor `5`), que és l'equivalent gRPC.
 
-## 📚 Exercici proposat
+## Exercici proposat
 
 Afegeix un nou mètode `ObtenirAlumnesPerNom (Text) returns (ListaAlumnes)` que
 retorni els alumnes el nom dels quals contingui un text donat (cerca sense

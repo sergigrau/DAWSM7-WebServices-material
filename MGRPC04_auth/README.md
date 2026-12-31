@@ -4,7 +4,7 @@ Equivalent gRPC de [MREST04_JWT.js](../MREST04_JWT.js) (REST): un servei de
 `Login` que emet un token JWT, i un servei de consulta d'alumnes que només
 respon si rep un token vàlid.
 
-## 🤔 Com s'autentica en gRPC, comparat amb REST i GraphQL
+## Com s'autentica en gRPC, comparat amb REST i GraphQL
 
 A **REST**, el token sol viatjar a la capçalera HTTP `Authorization: Bearer ...`,
 i cada ruta protegida el comprova (a `MREST04_JWT.js` es fa amb
@@ -41,7 +41,7 @@ representa un error d'autenticació (`grpc.status.UNAUTHENTICATED` en lloc d'un
 codi HTTP). La generació i verificació del JWT és exactament el mateix codi
 que ja coneixeu de REST.
 
-### ⚠️ Important: gRPC no té middleware global
+### Important: gRPC no té middleware global
 
 A Express, és habitual protegir moltes rutes de cop amb un sol middleware
 (`app.use(verificaToken)`). `@grpc/grpc-js` **no** proporciona res equivalent
@@ -63,7 +63,7 @@ interceptors** reals (una mica més avançats de configurar que aquesta funció)
 que apliquen aquesta mateixa comprovació automàticament a tots els mètodes
 d'un servei sense haver-la de repetir cada cop.
 
-## 📁 Estructura del projecte
+## Estructura del projecte
 
 ```
 MGRPC04_auth/
@@ -74,7 +74,7 @@ MGRPC04_auth/
 └── README.md
 ```
 
-## 🚀 Instal·lació i ús
+## Instal·lació i ús
 
 ```bash
 cd MGRPC04_auth
@@ -98,7 +98,7 @@ El client fa 4 proves seguides:
 3. **Consulta protegida SENSE token** → error `UNAUTHENTICATED`.
 4. **Login amb credencials incorrectes** → error `UNAUTHENTICATED`.
 
-## 🔑 Idees clau d'aquest exercici
+## Idees clau d'aquest exercici
 
 - Les `metadata` són l'equivalent gRPC de les capçaleres HTTP: s'hi puja
   qualsevol informació que no forma part del missatge protobuf (tokens,
@@ -114,7 +114,7 @@ El client fa 4 proves seguides:
   mateix port). Això permet separar clarament "operacions públiques" de
   "operacions protegides" sense necessitat de servidors diferents.
 
-## 📚 Exercici proposat
+## Exercici proposat
 
 Afegeix un segon mètode protegit `ObtenirMeuUsuari (Buit) returns (Usuari)`
 que retorni les dades de l'usuari autenticat (extretes del payload del token

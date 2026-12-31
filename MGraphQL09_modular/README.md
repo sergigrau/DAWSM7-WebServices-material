@@ -2,7 +2,7 @@
 
 Exemple d'aplicació GraphQL amb estructura modular seguint el patró de `producto_3`.
 
-## 📁 Estructura del projecte
+## Estructura del projecte
 
 ```
 MGraphQL09_modular/
@@ -14,7 +14,7 @@ MGraphQL09_modular/
 └── README.md        # Aquest fitxer
 ```
 
-## 🚀 Instal·lació i ús
+## Instal·lació i ús
 
 Aquest exemple està actualitzat per a Node.js 26 i Express 5.
 
@@ -39,7 +39,7 @@ npm run dev
 - **Endpoint GraphQL:** http://localhost:4000/graphql
 - **Pàgina informativa:** http://localhost:4000/
 
-## 📝 Exemples de consultes
+## Exemples de consultes
 
 ### Query - Obtenir tots els alumnes
 ```graphql
@@ -88,7 +88,7 @@ mutation {
 }
 ```
 
-## 🔧 Provar amb curl
+## Provar amb curl
 
 ```bash
 # Obtenir tots els alumnes
@@ -102,7 +102,7 @@ curl -X POST http://localhost:4000/graphql \
   -d '{"query":"mutation { afegirAlumne(nom:\"PERE\") { codi nom } }"}'
 ```
 
-## 🔧 Provar amb Postman
+## Provar amb Postman
 
 1. Crea una nova Request de tipus `POST`
 2. URL: `http://localhost:4000/graphql`
@@ -118,14 +118,14 @@ O utilitza la pestanya GraphQL de Postman:
 - Selecciona `GraphQL` com a tipus de body
 - Escriu la consulta directament sense JSON wrapper
 
-## 📚 Tecnologies utilitzades
+## Tecnologies utilitzades
 
 - **Express**: Framework web per a Node.js
 - **GraphQL**: Llenguatge de consulta per a APIs
 - **graphql-http**: Implementació de GraphQL sobre HTTP
 - **Node.js**: Entorn d'execució JavaScript
 
-## ⚠️ Nota important
+## Nota important
 
 Aquest servidor utilitza `graphql-http` que **no inclou GraphiQL integrat**. Per explorar l'API amb una interfície gràfica, utilitza:
 - Postman (amb suport GraphQL)
@@ -133,6 +133,6 @@ Aquest servidor utilitza `graphql-http` que **no inclou GraphiQL integrat**. Per
 - Altair GraphQL Client
 - GraphQL Playground (app independent)
 
-## 👨‍💻 Autor
+## Autor
 
 sergi.grau@fje.edu - Desembre 2025

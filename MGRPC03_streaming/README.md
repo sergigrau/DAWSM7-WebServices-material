@@ -6,7 +6,7 @@ dades** en una direcció o en totes dues alhora, sobre una mateixa connexió
 HTTP/2. Aquest exemple mostra els 4 tipus possibles amb el mateix domini
 d'alumnes dels exercicis anteriors.
 
-## 🤔 Per què gRPC pot fer streaming i REST/GraphQL no (tan fàcilment)?
+## Per què gRPC pot fer streaming i REST/GraphQL no (tan fàcilment)?
 
 - **REST** funciona sobre HTTP/1.1: cada petició obre (o reutilitza) una
   connexió, el servidor respon **una vegada** i es tanca. Per simular dades en
@@ -24,7 +24,7 @@ d'alumnes dels exercicis anteriors.
   tipus de RPC (incloent els 3 amb streaming) formen part del disseny natiu
   de gRPC, sense necessitat de cap peça addicional.
 
-## 🤔 Els 4 tipus de RPC
+## Els 4 tipus de RPC
 
 | Tipus                      | Petició del client | Resposta del servidor | Analogia                                   |
 |-----------------------------|:---:|:---:|---------------------------------------------|
@@ -41,7 +41,7 @@ Unary:                  Server streaming:        Client streaming:        Bidire
                            client ◀─data3── server   client ◀─resp─── server    a la vegada)
 ```
 
-## 📜 Definició a `alumnes.proto`
+## Definició a `alumnes.proto`
 
 La paraula clau `stream` indica quin costat (petició, resposta, o totes dues)
 envia múltiples missatges:
@@ -53,7 +53,7 @@ rpc AfegirAlumnesStream (stream NouAlumne) returns (ResumAfegits); // client str
 rpc ChatAlumnes (stream MissatgeChat) returns (stream MissatgeChat); // bidirectional
 ```
 
-## 🔀 Com canvia el codi de JavaScript segons el tipus
+## Com canvia el codi de JavaScript segons el tipus
 
 La presència o absència de `callback` i la manera de llegir/escriure dades
 depèn de qui envia múltiples missatges:
@@ -71,7 +71,7 @@ bidirectional), el servidor ha de llegir-lo amb esdeveniments (`on('data')`,
 flux** (server streaming o bidirectional), ja no fa servir `callback`: escriu
 directament amb `call.write(...)` i tanca amb `call.end()`.
 
-## 🚀 Instal·lació i ús
+## Instal·lació i ús
 
 ```bash
 cd MGRPC03_streaming
@@ -101,7 +101,7 @@ El client executa, en ordre i amb un títol per consola, els 4 exemples:
    per cadascun, el servidor respon immediatament amb un eco pel mateix canal,
    sense esperar que el client acabi d'enviar.
 
-## 🔑 Idees clau d'aquest exercici
+## Idees clau d'aquest exercici
 
 - `call` és un `EventEmitter` de Node.js quan es llegeix com a flux: per això
   fem servir `call.on('data', ...)` i `call.on('end', ...)`, igual que amb un
@@ -113,7 +113,7 @@ El client executa, en ordre i amb un títol per consola, els 4 exemples:
   preguntant cada X segons) quan es necessiten dades en temps real, perquè
   només hi ha una connexió oberta i les dades arriben tan aviat com existeixen.
 
-## 📚 Exercici proposat
+## Exercici proposat
 
 Transforma `ChatAlumnes` perquè, en lloc de fer un simple eco, cada vegada
 que el client enviï un nom existent a `alumnes`, el servidor respongui amb les

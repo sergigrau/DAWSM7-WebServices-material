@@ -10,7 +10,7 @@ Totes les operacions continuen sent **RPC unary** (una petició, una
 resposta). Els tipus de RPC amb streaming es treballen a
 [MGRPC03_streaming](../MGRPC03_streaming/README.md).
 
-## 📁 Estructura del projecte
+## Estructura del projecte
 
 ```
 MGRPC02_complet/
@@ -21,7 +21,7 @@ MGRPC02_complet/
 └── README.md
 ```
 
-## 📜 Operacions definides a `alumnes.proto`
+## Operacions definides a `alumnes.proto`
 
 | Operació          | Petició                   | Resposta      | Equivalent REST       | Equivalent GraphQL              |
 |-------------------|----------------------------|---------------|------------------------|----------------------------------|
@@ -38,7 +38,7 @@ d'entrada fortament tipat** (`NouAlumne`, `ModificarAlumneRequest`...), definit
 al `.proto`: el compilador/loader ja garanteix que `nom` és una cadena de text
 abans que arribi al nostre codi.
 
-## 🚀 Instal·lació i ús
+## Instal·lació i ús
 
 ```bash
 cd MGRPC02_complet
@@ -60,7 +60,7 @@ modificació, un esborrat i una consulta final, mostrant per consola com
 evoluciona la llista d'alumnes. També prova d'afegir un alumne sense nom per
 veure com es retorna un error `INVALID_ARGUMENT`.
 
-## ⚠️ Gestió d'errors: com es compara amb REST i GraphQL
+## Gestió d'errors: com es compara amb REST i GraphQL
 
 Cada tecnologia representa els errors de manera diferent:
 
@@ -77,7 +77,7 @@ errors: cal mirar dins del JSON si hi ha el camp `errors`. A gRPC, l'error
 forma part del **mateix mecanisme de resposta** que les dades: el `callback`
 rep `(error, resposta)` i només un dels dos té contingut.
 
-## 🔑 Idees clau d'aquest exercici
+## Idees clau d'aquest exercici
 
 - Cada operació d'escriptura rep el seu propi missatge d'entrada: a gRPC no
   hi ha un `body` genèric com a REST, cada missatge és fortament tipat pel
@@ -89,7 +89,7 @@ rep `(error, resposta)` i només un dels dos té contingut.
   disseny vàlida (com fer-ho amb un codi d'error o amb un camp booleà) que cal
   triar segons el cas d'ús, i mantenir-la consistent a tot el servei.
 
-## 📚 Exercici proposat
+## Exercici proposat
 
 Afegeix validació perquè `ModificarAlumne` també retorni `INVALID_ARGUMENT`
 quan el nou nom estigui buit, i prova-ho des del `client.js`.
